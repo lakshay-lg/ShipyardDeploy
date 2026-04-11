@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini-Vercel Dashboard</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      }
+      body {
+        margin: 0;
+        background: #0b1020;
+        color: #e5e7eb;
+      }
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+      h1 {
+        margin-top: 0;
+      }
+      .panel {
+        background: #121933;
+        border: 1px solid #24305e;
+        border-radius: 10px;
+        padding: 16px;
+        margin-bottom: 16px;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+      }
+      input {
+        flex: 1;
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid #32437a;
+        background: #0d1530;
+        color: #e5e7eb;
+      }
+      button {
+        padding: 10px 14px;
+        border-radius: 8px;
+        border: 0;
+        background: #3b82f6;
+        color: white;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      button:hover {
+        background: #2563eb;
+      }
+      .status {
+        margin-top: 8px;
+        color: #93c5fd;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th, td {
+        text-align: left;
+        padding: 10px 8px;
+        border-bottom: 1px solid #22305e;
+        font-size: 14px;
+      }
+      tr:hover {
+        background: #101a3a;
+      }
+      .chip {
+        border-radius: 999px;
+        padding: 4px 8px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .QUEUED { background: #3f3f46; color: #f4f4f5; }
+      .BUILDING { background: #1d4ed8; color: #dbeafe; }
+      .READY { background: #166534; color: #dcfce7; }
+      .FAIL { background: #991b1b; color: #fee2e2; }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      pre {
+        background: #060b1d;
+        border: 1px solid #22305e;
+        border-radius: 8px;
+        padding: 12px;
+        height: 280px;
+        overflow: auto;
+        margin: 0;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      a { color: #93c5fd; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Mini-Vercel Dashboard</h1>
+      <div class="panel">
+        <h3>Deploy repository</h3>
+        <div class="row">
+          <input id="gitUrl" type="url" placeholder="https://github.com/owner/repo.git" />
+          <button id="deployBtn">Deploy</button>
+        </div>
+        <div id="deployStatus" class="status"></div>
+      </div>
+
+      <div class="panel">
+        <h3>Deployments</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Repo</th>
+              <th>Status</th>
+              <th>Preview</th>
+              <th>Updated</th>
+            </tr>
+          </thead>
+          <tbody id="deploymentsBody"></tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h3>Live logs: <span id="selectedId" class="mono">none</span></h3>
+        <pre id="logs">Select a deployment row to stream logs.</pre>
+      </div>
+    </div>
+
+    <script src="/dashboard.js"></script>
+  </body>
+  </html>

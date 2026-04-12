@@ -2,6 +2,10 @@
 
 Shipyard Deploy is a Vercel-style deployment platform that takes a GitHub repository URL, builds it, and serves a preview URL per deployment.
 
+## Demo
+
+![App demo screenshot](./assets/demo.png)
+
 ## What it does today
 
 - Accepts deployments via `POST /deploy` with a Git URL.

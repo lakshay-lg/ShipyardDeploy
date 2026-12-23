@@ -1,21 +1,24 @@
 # Shipyard Deploy
 
-Shipyard Deploy is a Vercel-style deployment platform that takes a GitHub repository URL, builds it, and serves a preview URL per deployment.
+Turn a Git repository into a local preview URL. Shipyard builds a static site, streams logs to a dashboard and routes requests to the right build using the hostname.
+
+> [!IMPORTANT]
+> Run this locally with repositories you trust. The build process runs install and build scripts directly on your machine. Container isolation is on the roadmap.
+
+[Run locally](#local-development) · [Deploy a repository](#deploy-a-repo) · [Limitations](#current-limitations)
+
+## From Git URL to preview
+
+| Stage | How it works |
+| --- | --- |
+| Submit | Send a Git URL to `POST /deploy`. Use the returned `projectId` to follow that deployment. |
+| Build | The builder clones the repository, runs `npm install` and `npm run build`, then checks for `dist`, `build` or `out`. |
+| Observe | The dashboard receives logs over WebSockets. SQLite stores deployment records and logs for later inspection. |
+| Serve | The proxy maps `<projectId>.localhost:3001` to files under `data/artifacts/<projectId>`. Each deployment has its own URL. |
 
 ## Demo
 
 ![App demo screenshot](./assets/demo.png)
-
-## What it does today
-
-- Accepts deployments via `POST /deploy` with a Git URL.
-- Clones the repository, runs `npm install`, then `npm run build`.
-- Detects build output in `dist`, `build`, or `out`.
-- Stores artifacts locally under `data/artifacts/<projectId>`.
-- Serves each deployment via host-based routing: `http://<projectId>.localhost:3001`.
-- Streams live deployment logs over WebSocket.
-- Persists deployments and logs in SQLite.
-- Provides a browser dashboard at `http://localhost:3000`.
 
 ## Tech stack
 
@@ -80,7 +83,3 @@ Use the returned `projectId` at:
 - Queue workers and horizontal scaling for concurrent builds.
 - Retry and dead-letter flows.
 - Metrics, tracing, and alerting for deployment SLOs.
-
-## Why this project matters
-
-This project demonstrates end-to-end platform engineering: API orchestration, build automation, artifact hosting, reverse-proxy routing, realtime observability, and persistence.
